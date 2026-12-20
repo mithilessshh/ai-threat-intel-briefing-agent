@@ -1,77 +1,66 @@
 {
   "entries": [
     {
-      "seen_at": "2026-12-20T19:21:38.171566+00:00",
-      "canonical_title": "The Com Identity-Centric Extortion and Cloud Lateral Movement Operations",
-      "normalized_title": "the com identity centric extortion and cloud lateral movement operations",
+      "seen_at": "2026-12-20T19:40:02.421000+00:00",
+      "canonical_title": "Project Hyenas Identifies Use-After-Free Vulnerability in Linux ksmbd (CVE-2026-89788)",
+      "normalized_title": "project hyenas identifies use after free vulnerability in linux ksmbd cve 2026 89788",
+      "url_hashes": [
+        "278e30a66b3ef7c6"
+      ],
+      "cves": [
+        "CVE-2026-89788"
+      ]
+    },
+    {
+      "seen_at": "2026-12-20T19:40:02.421000+00:00",
+      "canonical_title": "The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement",
+      "normalized_title": "the com threat actor employs identity centric extortion and cloud lateral movement",
       "url_hashes": [
         "9b0476340146385d"
       ],
       "cves": []
     },
     {
-      "seen_at": "2026-12-20T19:21:38.171566+00:00",
-      "canonical_title": "Active Exploitation of Mitel MiCollab and MiVB SVI Vulnerabilities Add to CISA KEV",
-      "normalized_title": "active exploitation of mitel micollab and mivb svi vulnerabilities add to cisa kev",
-      "url_hashes": [
-        "385c9023f23c67bb"
-      ],
-      "cves": [
-        "CVE-2026-146857",
-        "CVE-2026-146859",
-        "CVE-2026-146868",
-        "CVE-2026-146879",
-        "CVE-2026-146888",
-        "CVE-2026-155111",
-        "CVE-2026-155112",
-        "CVE-2026-155117",
-        "CVE-2026-155120",
-        "CVE-2026-155121"
-      ]
-    },
-    {
-      "seen_at": "2026-12-20T19:21:38.171566+00:00",
-      "canonical_title": "Exploitation of Acronis cPanel Backup Plugin Local Privilege Escalation Flaws",
-      "normalized_title": "exploitation of acronis cpanel backup plugin local privilege escalation flaws",
-      "url_hashes": [
-        "55f28be5cb2ba653"
-      ],
-      "cves": [
-        "CVE-2026-152070",
-        "CVE-2026-152079",
-        "CVE-2026-87887"
-      ]
-    },
-    {
-      "seen_at": "2026-12-20T19:21:38.171566+00:00",
-      "canonical_title": "Supply Chain Malware Distribution via Fake Fixes in AI Coding Tool Repositories",
-      "normalized_title": "supply chain malware distribution via fake fixes in ai coding tool repositories",
-      "url_hashes": [
-        "69409391dcca332b"
-      ],
-      "cves": []
-    },
-    {
-      "seen_at": "2026-12-20T19:21:38.171566+00:00",
-      "canonical_title": "New Rekoobe Linux Backdoor Variant Discovered in the Wild with Advanced Stealth Capabilities",
-      "normalized_title": "new rekoobe linux backdoor variant discovered in the wild with advanced stealth capabilities",
+      "seen_at": "2026-12-20T19:40:02.421000+00:00",
+      "canonical_title": "New Rekoobe Linux Backdoor Variant Discovered in the Wild",
+      "normalized_title": "new rekoobe linux backdoor variant discovered in the wild",
       "url_hashes": [
         "51234720e41006d9"
       ],
       "cves": []
     },
     {
-      "seen_at": "2026-12-20T19:21:38.171566+00:00",
-      "canonical_title": "Critical Linux Kernel Vulnerabilities: ksmbd Use-After-Free (CVE-2026-89788) and IPv4 TCP Connection Setup Race Condition (CVE-2026-98432)",
-      "normalized_title": "critical linux kernel vulnerabilities ksmbd use after free cve 2026 89788 and ipv4 tcp connection setup race condition cve 2026 98432",
+      "seen_at": "2026-12-20T19:40:02.421000+00:00",
+      "canonical_title": "NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates",
+      "normalized_title": "nemesiis vulnerability tracked via crowdstrike and metasploit updates",
       "url_hashes": [
-        "278e30a66b3ef7c6",
-        "237f9ceaedca1265"
+        "8c07adb226e785bc",
+        "dcffc89b6f20ca6f"
       ],
       "cves": [
-        "CVE-2026-89788",
-        "CVE-2026-98432"
+        "CVE-2010-0738",
+        "CVE-2025-48703",
+        "CVE-2025-57231",
+        "CVE-2025-8110",
+        "CVE-2026-109618",
+        "CVE-2026-109619",
+        "CVE-2026-123890",
+        "CVE-2026-129242",
+        "CVE-2026-142748",
+        "CVE-2026-22778",
+        "CVE-2026-25177",
+        "CVE-2026-27626",
+        "CVE-2026-54236"
       ]
+    },
+    {
+      "seen_at": "2026-12-20T19:40:02.421000+00:00",
+      "canonical_title": "Threat Actors Push Malware via Fake Fixes in AI Coding Assistant GitHub Issues",
+      "normalized_title": "threat actors push malware via fake fixes in ai coding assistant github issues",
+      "url_hashes": [
+        "69409391dcca332b"
+      ],
+      "cves": []
     }
   ]
 }

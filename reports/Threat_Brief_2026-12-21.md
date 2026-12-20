@@ -1,406 +1,296 @@
 # Cyber Threat Intelligence & Hunting Briefing — 2026-12-21
 
-## Executive Overview
-This CTI briefing highlights critical active threat campaigns, newly detailed vulnerabilities, and active exploitation trends. Key developments include identity-centric cloud extortion operations by The Com, new Linux backdoor variants and kernel vulnerabilities, widespread exploitation of Mitel and Acronis vulnerabilities, and software supply chain attacks leveraging fake fixes in AI coding tool repositories.
+> **Executive Overview:** Recent high-impact intelligence highlights active exploitation of vulnerabilities across enterprise applications alongside emerging malware campaigns targeting Linux and cloud environments. Security teams should prioritize patching heavily targeted software and monitoring for identity-centric lateral movement and malicious code injections.
 
-| # | Severity | Threat Advisory | Actor / Family | CVEs |
-| :--- | :--- | :--- | :--- | :--- |
-| 1 | **CRITICAL** | The Com Identity-Centric Extortion and Cloud Lateral Movement Operations | The Com (Affiliated clusters: CL-CRI-1116 BlackFile/Redact, CL-CRI-1147 Pink, CL-CRI-1192 Helix, CL-CRI-1182 Falcon, CL-CRI-1264 Vortex, CL-CRI-1274 Cinder / UNC6671) | - |
-| 2 | **CRITICAL** | Active Exploitation of Mitel MiCollab and MiVB SVI Vulnerabilities Add to CISA KEV | Unknown / Undisclosed Threat Actors | CVE-2026-146857, CVE-2026-146859, CVE-2026-146868, CVE-2026-146879, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-155117, CVE-2026-155120, CVE-2026-155121 |
-| 3 | **HIGH** | Exploitation of Acronis cPanel Backup Plugin Local Privilege Escalation Flaws | Unknown / Targeted Threat Actors | CVE-2026-152070, CVE-2026-152079, CVE-2026-87887 |
-| 4 | **HIGH** | Supply Chain Malware Distribution via Fake Fixes in AI Coding Tool Repositories | Unknown Threat Actor leveraging Social Engineering | - |
-| 5 | **HIGH** | New Rekoobe Linux Backdoor Variant Discovered in the Wild with Advanced Stealth Capabilities | Rekoobe | - |
-| 6 | **CRITICAL** | Critical Linux Kernel Vulnerabilities: ksmbd Use-After-Free (CVE-2026-89788) and IPv4 TCP Connection Setup Race Condition (CVE-2026-98432) | Project Hyenas / Research Demonstrations (Microsoft, Google Project Zero, Anthropic) | CVE-2026-89788, CVE-2026-98432 |
+| # | Severity | Action | Threat Advisory | Actor / Family | CVEs |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **HIGH** | `EMERGENCY PATCH` | Project Hyenas Identifies Use-After-Free Vulnerability in Linux ksmbd (CVE-2026-89788) | Project Hyenas / Internal Security Research | CVE-2026-89788 |
+| 2 | **HIGH** | `BLOCK IOCs & HUNT` | The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement | The Com (CL-CRI-1116 / BlackFile / UNC6671) | — |
+| 3 | **HIGH** | `BLOCK IOCs & HUNT` | New Rekoobe Linux Backdoor Variant Discovered in the Wild | Rekoobe | — |
+| 4 | **CRITICAL** | `EMERGENCY PATCH` | NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates | NemesIIS | CVE-2010-0738, CVE-2025-48703, CVE-2025-57231, CVE-2025-8110... |
+| 5 | **HIGH** | `BLOCK IOCs & HUNT` | Threat Actors Push Malware via Fake Fixes in AI Coding Assistant GitHub Issues | Unknown / GitHub Issue Supply Chain Campaign | — |
 
 ---
-## 1. [CRITICAL] The Com Identity-Centric Extortion and Cloud Lateral Movement Operations
-- **Threat Actor / Malware Family:** The Com (Affiliated clusters: CL-CRI-1116 BlackFile/Redact, CL-CRI-1147 Pink, CL-CRI-1192 Helix, CL-CRI-1182 Falcon, CL-CRI-1264 Vortex, CL-CRI-1274 Cinder / UNC6671)
-- **Affected Platforms:** Active Directory, Microsoft 365, Azure / Entra ID, Windows Workstations, Cloud SaaS Repositories (OneDrive / SharePoint)
+## 1. [HIGH] Project Hyenas Identifies Use-After-Free Vulnerability in Linux ksmbd (CVE-2026-89788)
+- **Action:** `EMERGENCY PATCH` | **Actor / Family:** Project Hyenas / Internal Security Research | **Platforms:** Linux
 
-### Executive Summary
-Throughout 2026, threat intelligence researchers tracked a major surge in identity-centric extortion operations driven by multiple criminal activity clusters linked to The Com. These actors target global organizations across financial services, healthcare, high technology, and manufacturing. By leveraging help-desk social engineering, passkey-themed phishing lures, Adversary-in-the-Middle (AiTM) proxies, malicious browser extensions, and stolen OAuth session tokens, attackers gain initial enterprise access. They then execute sophisticated on-premises-to-cloud lateral movement—forging Kerberos Silver Tickets, performing Overpass-the-Hash attacks, registering rogue MFA devices, and abusing native administrative roles to exfiltrate massive volumes of sensitive corporate data for multimillion-dollar extortion demands without deploying file-encrypting ransomware.
+Microsoft's Project Hyenas discovered a use-after-free vulnerability in ksmbd, the Linux kernel's SMB server, tracked as CVE-2026-89788. The flaw occurs due to a race condition where a concurrent logoff on a separate SMB3 channel can remove and free a newly created tree entry before the creator finishes accessing it. Exploitation could lead to kernel memory corruption or potential denial of service.
 
-### Attack Chain Breakdown (All Stages)
+### Attack Chain
 | Stage | Tactic | Technical Behavior | Commands / Artifacts |
 | :--- | :--- | :--- | :--- |
-| Stage 1 | Initial Access | Attackers deploy passkey-themed phishing lures, AiTM proxies, and help-desk social engineering / vishing to target corporate employees and high-value executives, capturing authentication data and OAuth session tokens. | AiTM phishing proxy infrastructure, Passkey-themed phishing subdomains/links. |
-| Stage 2 | Execution & Persistence | In certain intrusion vectors, threat actors utilize malicious browser extensions installed on victim endpoints to continuously harvest active authentication tokens and session data. | Malicious browser extension payloads, C2 domain itkeyhelp[.]com. |
-| Stage 3 | Privilege Escalation | Attackers forge a Kerberos Silver Ticket using a stolen contractor workstation computer account key, injecting administrative SIDs into the Privilege Attribute Certificate (PAC) to escalate access without querying the domain controller. | Forged Kerberos TGS Ticket with injected administrative SIDs. |
-| Stage 4 | Lateral Movement & Defense Evasion | Threat actors execute an Overpass-the-Hash technique against the primary domain controller, requesting a Kerberos Ticket Granting Ticket (TGT) using an acquired NTLM hash. | NTLM hash utilization, Kerberos TGT requests. |
-| Stage 5 | Credential Access & Internal Propagation | Operating from a compromised high-value executive mailbox, attackers send internal spearphishing emails to additional colleagues across the organization. | Internal phishing messages sent via compromised enterprise mailboxes. |
-| Stage 6 | Cloud Expansion & Impact | Attackers connect to M365 cloud APIs via python-requests, register rogue Microsoft Authenticator MFA devices, and assign unauthorized Site Collection Administrator roles over victim OneDrive and SharePoint repositories for mass data exfiltration. | python-requests/2.28.1, IP addresses 179.43.185[.]226, 72.128.36[.]36, and 213.210.58[.]97. |
+| Connection and Tree Creation | Initial Access / Execution | An authenticated, non-guest SMB3 client with multiple bound channels initiates a tree connection, inserting a new entry into the session XArray table under a write lock. | smb2_tree_connect() |
+| Concurrent Logoff and Race Condition | Defense Evasion / Denial of Service | A concurrent logoff request arriving over a separate bound channel removes and frees the newly created tree entry while the creating task is still initializing or accessing it without holding a dedicated reference. | ksmbd_conn_wait_idle() |
+| Use-After-Free Trigger | Privilege Escalation / System Exploitation | The creating worker thread attempts to read the tree ID from the freed memory region, resulting in a slab use-after-free confirmed via KASAN. | Kernel Address Sanitizer (KASAN) slab allocation/free trace |
 
-### Main Payload & Technical Analysis
-The primary operational methodology relies heavily on living-off-trusted-identities and abuse of legitimate cloud administrative capabilities rather than traditional malware binaries. Initial footholds are achieved via AiTM phishing and malicious browser extensions to capture session cookies and OAuth tokens. Once inside, actors pivot between on-premises Active Directory domains and M365 cloud tenants. They utilize custom or automated scripts running the python-requests HTTP client to interact directly with cloud management APIs. Persistence and defense evasion are accomplished by registering unauthorized Microsoft Authenticator devices and elevating synchronized cloud identities (such as assigning external accounts as Site Collection Administrators), thereby blending seamlessly into normal administrative traffic and bypassing perimeter defenses.
+### Main Payload Analysis
+The vulnerability is a lifetime issue rather than an external file-based malware payload. It arises from improper object reference accounting when pointers are returned from shared kernel tables. The race condition allows a malicious or concurrent client session teardown to invalidate memory accessed during reply building, leading to unpredictable kernel behavior or crashes.
 
 ### MITRE ATT&CK Mapping
-| Tactic | Technique ID | Technique Name | Observed Procedure |
+| Tactic | ID | Technique | Observed Procedure |
 | :--- | :--- | :--- | :--- |
-| Initial Access | `T1078` | Valid Accounts | Authenticated using stolen credentials and hijacked OAuth session tokens. |
-| Lateral Movement | `T1550.001` | Application Access Token | Used stolen authentication material and OAuth tokens to access enterprise cloud resources from remote infrastructure. |
-| Lateral Movement | `T1550.004` | Web Session Cookie | Hijacked web session cookies via AiTM proxies and malicious browser extensions. |
-| Privilege Escalation | `T1558.002` | Silver Ticket | Forged Kerberos TGS tickets with injected administrative SIDs. |
-| Defense Evasion | `T1550.002` | Pass the Hash | Requested a Kerberos TGT from the domain controller using an acquired NTLM hash. |
-| Lateral Movement | `T1534` | Internal Spearphishing | Sent phishing lures from a compromised internal mailbox to colleagues. |
-| Initial Access | `T1078.004` | Cloud Accounts | Accessed Microsoft 365 APIs using valid cloud accounts from external IP addresses. |
-| Persistence | `T1556.006` | Multi-Factor Authentication | Registered unauthorized Microsoft Authenticator devices on compromised accounts. |
-| Privilege Escalation | `T1098.003` | Additional Cloud Roles | Assigned an external identity as Site Collection Administrator over private repositories. |
+| Impact | `T1499` | Endpoint Denial of Service | Triggering a kernel-level use-after-free in ksmbd via concurrent SMB3 channel operations to cause a system crash or denial of service. |
 
 ### Indicators of Compromise (IOCs)
-- **CVEs:** None disclosed in public source
-- **SHA-256 Hashes:** None disclosed in public source
-- **SHA-1 / MD5 Hashes:** None disclosed in public source
-- **IP Addresses (Defanged):** `179.43.185[.]226`, `213.210.58[.]97`, `72.128.36[.]36`
-- **Domains & URLs (Defanged):** `itkeyhelp[.]com`
-- **File Paths / Registry Keys:** None disclosed in public source
+- **CVEs (KEV & EPSS):** `CVE-2026-89788 [EPSS 0.7% (P55)]`
 
-### KQL Hunting Queries (MDE & Microsoft Sentinel)
-**Hunt 1: Hunt for Suspicious Python HTTP Client API Access in Cloud Logs** (`DeviceProcessEvents`) — Detects automated script execution or suspicious python-requests tool usage interacting with administrative interfaces or cloud endpoints.
+### KQL Hunting Queries
+**Hunt 1: Linux Kernel Vulnerability Assessment for ksmbd** (`Microsoft Defender Vulnerability Management · DeviceTvmSoftwareVulnerabilities`) — Identify Linux endpoints running vulnerable versions of the kernel or ksmbd components susceptible to CVE-2026-89788.
 ```kql
-DeviceProcessEvents | where InitiatingProcessFileName =~ "python.exe" or CommandLine has "python-requests" | project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName
+DeviceTvmSoftwareVulnerabilities
+| where CveId == "CVE-2026-89788"
+| project DeviceName, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel
 ```
+> **TP/FP Triage Note:** False positives are unlikely for exact CVE matches; verify host operating system kernel packages to confirm exposure.
 
-**Hunt 2: Sweep for Known Com Threat Actor Infrastructure IP Addresses** (`DeviceNetworkEvents`) — Identifies outbound or inbound connections matching known campaign infrastructure IPs associated with token abuse and compliance searches.
-```kql
-DeviceNetworkEvents | where RemoteIP in ("179.43.185.226", "213.210.58.97", "72.128.36.36") | project Timestamp, DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName
-```
+### Actionable Mitigations
+- Apply the mainline patch or stable backport provided by upstream Linux kernel maintainers for ksmbd.
+- Ensure the creator takes an immediate second reference on tree insertion while holding the table lock to prevent premature freeing during logoff.
+- Monitor kernel crash logs and dmesg outputs for KASAN slab use-after-free bug reports related to smb2_tree_connect.
 
-**Hunt 3: Hunt for Suspicious MFA Device Registration and Cloud Role Modifications** (`AuditLogs`) — Detects newly registered MFA authentication methods (such as Microsoft Authenticator additions) and administrative role assignments in Entra ID / M365.
-```kql
-AuditLogs | where OperationName in ("User registered security info", "Add member to role", "Set Sita Collection Admin") | project TimeGenerated, OperationName, Initiator = Actor, Target = TargetResources
-```
-
-**Hunt 4: Hunt for Suspicious Browser Extension Installation and Activity** (`DeviceRegistryEvents`) — Detects persistence mechanisms or unauthorized extension loads in Chromium-based browsers that could indicate session token harvesting.
-```kql
-DeviceRegistryEvents | where RegistryKey has "Extensions" and (RegistryValueData has ".crx" or RegistryKey has "Policies\Google\Chrome\ExtensionInstallForcelist") | project Timestamp, DeviceName, AccountName, RegistryKey, RegistryValueData
-```
-
-### Detection & Mitigation Takeaways
-- Enforce Phishing-Resistant MFA (such as FIDO2 passkeys) across all enterprise and cloud accounts to neutralize AiTM proxy and session token hijacking techniques.
-- Monitor and alert on anomalous cloud administrative API requests originating from non-standard user-agents (e.g., raw python-requests) or untrusted external IP ranges.
-- Regularly audit Microsoft 365 and Entra ID tenant audit logs for unexpected additions of new MFA authenticator devices and unauthorized modifications to privileged cloud roles (e.g., Site Collection Administrators).
-- Implement strict endpoint controls and browser extension management policies to prevent unauthorized or malicious extension installations that harvest session cookies.
-- Review Active Directory infrastructure for Kerberos abuse indicators, including unusual TGS ticket requests, Silver Ticket generation patterns, and abnormal SID injection in PAC structures.
-
-### References
-- Palo Alto Unit 42 — https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
+**Sources:** Microsoft Security Blog — https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/
 
 ---
-## 2. [CRITICAL] Active Exploitation of Mitel MiCollab and MiVB SVI Vulnerabilities Add to CISA KEV
-- **Threat Actor / Malware Family:** Unknown / Undisclosed Threat Actors
-- **Affected Platforms:** Mitel MiCollab versions 10.3.0.18 and earlier, MiVoice Business Solution Virtual Instance (MiVB SVI) versions R2.1.0.9-5 and earlier
+## 2. [HIGH] The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement
+- **Action:** `BLOCK IOCs & HUNT` | **Actor / Family:** The Com (CL-CRI-1116 / BlackFile / UNC6671) | **Platforms:** Active Directory, Microsoft 365, Windows Workstations
 
-### Executive Summary
-Mitel has disclosed and detailed eight vulnerabilities in its MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) products that have been actively exploited in the wild. Following these disclosures, CISA added all eight vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog. The flaws encompass critical issues such as arbitrary file upload, command injection, SQL injection, and hardcoded service account credentials, leading to remote code execution (RCE) with administrative or web server privileges.
+Criminal clusters affiliated with The Com are executing identity-centric extortion campaigns against global organizations across multiple sectors. Attackers leverage passkey phishing, AiTM session hijacking, and social engineering to compromise enterprise accounts, subsequently moving laterally across on-premises Active Directory and cloud SaaS tenants. The primary objective is large-scale data exfiltration for multimillion-dollar extortion demands without deploying file-encrypting ransomware.
 
-### Attack Chain Breakdown (All Stages)
+### Attack Chain
 | Stage | Tactic | Technical Behavior | Commands / Artifacts |
 | :--- | :--- | :--- | :--- |
-| Stage 1: Initial Access | Initial Access | Threat actors leverage vulnerabilities such as CVE-2026-146879 (hardcoded service account credentials allowing unauthenticated access to conference functionality) or CVE-2026-146888 (unauthenticated command injection requiring prior knowledge of an active conference call identifier) to gain entry without valid administrative authentication. | HTTP/HTTPS requests targeting conferencing functionality and AWV components using hardcoded credentials or malicious conference call parameters. |
-| Stage 2: Execution | Execution | Attackers exploit parameter sanitization gaps, insecure web server configurations, or insufficient input validation (e.g., CVE-2026-146857, CVE-2026-146859, CVE-2026-155111, CVE-2026-155112, CVE-2026-155120, and CVE-2026-155121) to execute arbitrary commands or pre-staged malicious content within the context of the web server or system privileges. | Malformed input parameters, SQL queries yielding command execution, and HTTP requests triggering command injection vectors. |
-| Stage 3: Persistence / Compromise | Persistence | Using the arbitrary file upload vulnerability in the MiCollab Client Service component (CVE-2026-146868), authenticated attackers upload specially crafted files to achieve RCE in the web server context, allowing them to access sensitive data and tamper with application configurations. | Crafted payload files uploaded via vulnerable file upload endpoints in MiCollab Client Service. |
+| Initial Access | Initial Access | Attackers deploy passkey-themed phishing lures and Adversary-in-the-Middle (AiTM) proxies to capture OAuth tokens and session cookies. | Passkey-themed phishing domains and AiTM proxy infrastructure. |
+| Privilege Escalation | Credential Access | Attackers forge Kerberos Silver Tickets with injected administrative SIDs to elevate privileges and unlock targeted accounts. | Kerberos Silver Ticket generation targeting contractor workstations. |
+| Lateral Movement | Lateral Movement | Attackers perform Overpass-the-Hash against primary domain controllers and execute internal spearphishing from compromised mailboxes. | Internal phishing emails sent via compromised mailboxes (User 1). |
+| Cloud Persistence & Exfiltration | Persistence | Attackers leverage compromised cloud credentials via Python scripts to register malicious MFA devices and assign administrative cloud roles. | python-requests/2.28.1 user agent; IP addresses: 179[.]43[.]185[.]226, 72[.]128[.]36[.]36, 213[.]210[.]58[.]97 |
 
-### Main Payload & Technical Analysis
-The exploits leverage a combination of unauthenticated and authenticated entry points into Mitel components, notably the Audio, Web and Video Conferencing (AWV), MiCollab Client Service, and NuPoint Unified Messaging (NPM) modules. Vulnerabilities like CVE-2026-146868 permit arbitrary file uploads leading to web server RCE, while command injection flaws (e.g., CVE-2026-146888, CVE-2026-155120, CVE-2026-155121) enable remote attackers to execute arbitrary system commands, bypass security controls, and deploy persistent web shells or backdoors.
+### Main Payload Analysis
+The threat actors avoid deploying traditional ransomware binaries, instead relying entirely on native administrative tools, automated API requests, and legitimate cloud management functions. They utilize Python-based HTTP client libraries (python-requests/2.28.1) to programmatically interact with cloud APIs and execute bulk data collection. Persistence is established by registering unauthorized Microsoft Authenticator devices and manipulating cloud role assignments, allowing silent access to sensitive enterprise repositories.
 
 ### MITRE ATT&CK Mapping
-| Tactic | Technique ID | Technique Name | Observed Procedure |
+| Tactic | ID | Technique | Observed Procedure |
 | :--- | :--- | :--- | :--- |
-| Initial Access | `T1190` | Exploit Public-Facing Application | Exploitation of vulnerabilities in Mitel MiCollab and MiVB SVI components such as arbitrary file upload and command injection. |
-| Execution | `T1059` | Command and Scripting Interpreter | Executing arbitrary OS commands via command injection flaws in the AWV component. |
-| Persistence | `T1505.003` | Server Software Component: Web Shell | Utilizing arbitrary file upload vulnerabilities (CVE-2026-146868) to upload web server files for persistent RCE. |
+| Initial Access | `T1078` | Valid Accounts | Attackers authenticate using stolen credentials and hijacked OAuth session tokens. |
+| Lateral Movement | `T1550.001` | Application Access Token | Attackers use stolen authentication material to access enterprise cloud resources from remote infrastructure. |
+| Privilege Escalation | `T1558.002` | Silver Ticket | Attackers forge Kerberos TGS tickets with injected administrative SIDs. |
+| Lateral Movement | `T1550.002` | Pass the Hash | Attackers request a Kerberos TGT from the domain controller using an acquired NTLM hash. |
+| Lateral Movement | `T1534` | Internal Spearphishing | Attackers send phishing lures from a compromised internal mailbox to colleagues. |
+| Persistence | `T1556.006` | Multi-Factor Authentication | Attackers register unauthorized Microsoft Authenticator devices on compromised accounts. |
+| Privilege Escalation | `T1098.003` | Additional Cloud Roles | Attackers assign an external identity as Site Collection Administrator over private repositories. |
 
 ### Indicators of Compromise (IOCs)
-- **CVEs:** CVE-2026-146857, CVE-2026-146859, CVE-2026-146868, CVE-2026-146879, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112, CVE-2026-155117, CVE-2026-155120, CVE-2026-155121
-- **SHA-256 Hashes:** None disclosed in public source
-- **SHA-1 / MD5 Hashes:** None disclosed in public source
-- **IP Addresses (Defanged):** None disclosed in public source
-- **Domains & URLs (Defanged):** None disclosed in public source
-- **File Paths / Registry Keys:** None disclosed in public source
+- **IPs:** `179[.]43[.]185[.]226`, `213[.]210[.]58[.]97`, `72[.]128[.]36[.]36`
+- **Domains / URLs:** `itkeyhelp[.]com`
 
-### KQL Hunting Queries (MDE & Microsoft Sentinel)
-**Hunt 1: Hunt for Suspicious Process Execution from Web Server Context** (`DeviceProcessEvents`) — Detects unexpected child processes spawned by web server or conferencing service processes, indicating potential command injection or RCE.
+### KQL Hunting Queries
+**Hunt 1: Hunt for Suspicious Python API Client Activity** (`Microsoft Defender XDR · DeviceNetworkEvents`) — Detects automated API requests originating from uncommon user agents or known threat actor IP infrastructure.
 ```kql
-DeviceProcessEvents | where InitiatingProcessFileName in~ ("httpd.exe", "apache.exe", "java.exe", "node.exe") or InitiatingProcessFolderPath contains "micollab" | project Timestamp, DeviceName, InitiatingProcessFileName, ProcessCommandLine, FileName
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where RemoteIP in ('179[.]43[.]185[.]226', '72[.]128[.]36[.]36', '213[.]210[.]58[.]97') or InitiatingProcessCommandLine has 'python-requests'
 ```
+> **TP/FP Triage Note:** False positives may occur from legitimate administrative scripts or internal automation tools utilizing Python. Confirm true positive by checking account ownership and subsequent data access logs.
 
-**Hunt 2: Hunt for Web Server File Drops and Artifacts** (`DeviceFileEvents`) — Identifies newly written script or executable files in web application directories, catching arbitrary file upload exploits.
+**Hunt 2: Hunt for Cloud MFA Device Registration and Role Modification** (`Microsoft Sentinel · AuditLogs`) — Identifies suspicious additions of authentication methods or elevation of cloud privileges by external or unexpected users.
 ```kql
-DeviceFileEvents | where FolderPath contains "micollab" or FolderPath contains "awv" | where FileName endswith ".jsp" or FileName endswith ".php" or FileName endswith ".aspx" or FileName endswith ".sh" | project Timestamp, DeviceName, ActionType, FolderPath, FileName
+AuditLogs
+| where TimeGenerated > ago(7d)
+| where OperationName in ('Register new security info', 'Add member to role', 'Set user property')
+| extend InitiatedByStr = tostring(InitiatedBy)
 ```
+> **TP/FP Triage Note:** False positives include authorized IT helpdesk actions or user self-service password and MFA resets. Validate against change management tickets and administrative intent.
 
-**Hunt 3: Vulnerability Assessment Hunt for Vulnerable MiCollab Software** (`DeviceTvmSoftwareVulnerabilities`) — Finds hosts running vulnerable versions of MiCollab or MiVB SVI based on software inventory data.
-```kql
-DeviceTvmSoftwareVulnerabilities | where SoftwareVendor == "Mitel" and (SoftwareName contains "MiCollab" or SoftwareName contains "MiVB SVI") | project DeviceName, SoftwareName, SoftwareVersion, CveId
-```
+### Actionable Mitigations
+- Enforce phishing-resistant MFA (such as FIDO2 security keys or certificate-based authentication) to neutralize Adversary-in-the-Middle (AiTM) token theft.
+- Monitor and alert on anomalous cloud administrative actions, particularly the registration of new MFA methods and unexpected assignments of Site Collection Administrator roles.
+- Block identified malicious IP infrastructure at the perimeter and cloud edge (179[.]43[.]185[.]226, 72[.]128[.]36[.]36, 213[.]210[.]58[.]97) and domain itkeyhelp[.]com.
+- Implement continuous session revocation policies and conditional access controls to restrict access to sensitive Microsoft 365 repositories from unmanaged or foreign IP spaces.
 
-### Detection & Mitigation Takeaways
-- Upgrade MiCollab deployments immediately to version 10.3 HF1 (10.3.0.105) and MiVB SVI to version R2.1.0.9-6.
-- Apply Mitel-provided configuration guidance and the official hardening script to reduce exposure on untrusted networks.
-- Restrict network accessibility for MiCollab and MiVB SVI instances so they are not exposed directly to untrusted public networks without a VPN or strict firewall controls.
-- Conduct thorough forensic triage and log reviews on exposed instances to detect signs of pre-existing compromise per CISA BOD 26-04 recommendations.
-- Monitor web server directories and process execution trees for unauthorized script creation or anomalous command-line arguments.
-
-### References
-- SecurityWeek — https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/
+**Sources:** Palo Alto Unit 42 — https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/
 
 ---
-## 3. [HIGH] Exploitation of Acronis cPanel Backup Plugin Local Privilege Escalation Flaws
-- **Threat Actor / Malware Family:** Unknown / Targeted Threat Actors
-- **Affected Platforms:** Linux, cPanel & WHM, Acronis Backup plugin for cPanel & WHM
+## 3. [HIGH] New Rekoobe Linux Backdoor Variant Discovered in the Wild
+- **Action:** `BLOCK IOCs & HUNT` | **Actor / Family:** Rekoobe | **Platforms:** Linux
 
-### Executive Summary
-Acronis has issued security warnings and updates addressing multiple vulnerabilities in its Backup plugin for cPanel & WHM, confirming that CVE-2026-152070 and CVE-2026-152079 have been actively exploited in limited, targeted attacks in the wild. The vulnerabilities permit local privilege escalation via improper authorization in system log collection and OS command injection. CISA has added the flaws to its Known Exploited Vulnerabilities catalog. Organizations are urged to update immediately to version 1.9.3.1039 (HF5) or 1.9.3.1040 (HF6), or downgrade version 1.9.4 deployments to version 1.9.3 until fully patched versions become available.
+Security researchers discovered a stealthy new variant of the Rekoobe Linux backdoor targeting servers in various espionage and intrusion campaigns. The malware leverages an XOR-encoded configuration, argument spoofing to masquerade as benign system binaries, and memory-hiding tactics to evade traditional detection. It opens a secure, authenticated listening shell that allows threat actors to execute commands and transfer files.
 
-### Attack Chain Breakdown (All Stages)
+### Attack Chain
 | Stage | Tactic | Technical Behavior | Commands / Artifacts |
 | :--- | :--- | :--- | :--- |
-| Stage 1 | Initial Access | Threat actors leverage vulnerabilities within web management panels or third-party backup plugins such as the Acronis Backup plugin for cPanel & WHM. | Acronis Backup plugin for cPanel & WHM |
-| Stage 2 | Privilege Escalation | Exploitation of CVE-2026-152070 (improper authorization in system log collection) and CVE-2026-152079 (OS command injection) to escalate privileges locally on the host system. | CVE-2026-152070, CVE-2026-152079, CVE-2026-87887 |
-| Stage 3 | Persistence & Defense Evasion | Attackers establish persistence or tamper with system operations by modifying protection plans and configuring unauthorized pre- or post-commands in Backup Options. | Modified protection plans, pre- and post-commands in Backup Options, compromised API client credentials |
+| Initial Access & Execution | Execution | The ELF binary is executed on the compromised Linux host, reading an XOR-0xAA encoded configuration block marked by 0x55aa bytes. | /usr/share/* |
+| Defense Evasion & Masquerading | Defense Evasion | The backdoor disables core dumps via setrlimit, alters its SELinux context to run unconfined, and spoofs process arguments via setenv and execvp to disguise itself as a legitimate daemon like iscsistatd. | iscsistatd |
+| Persistence & Daemonization | Defense Evasion | The malware daemonizes via fork, setsid, and chdir, creates a hidden tmpfs mount using unshare, and secures single-instance execution via an AF_UNIX lock socket. | /var/run/*.lck |
+| Command and Control | Command and Control | The malware listens on a configured TCP port, awaiting connection and authentication using a pre-shared secret to spawn a reverse shell. | tcp:0.0.0.0:35895:2e10ed8b541a705934f4c70e18b2a840 |
 
-### Main Payload & Technical Analysis
-The exploit vector relies on exploiting improper authorization mechanisms during system log collection and OS command injection weaknesses within the Acronis cPanel Backup plugin. Successful exploitation enables unauthorized local users to elevate privileges and execute arbitrary commands in the context of higher-privileged service accounts or root. Attackers leverage these capabilities to modify backup configurations, inject pre/post backup execution scripts, and manipulate API client credentials to maintain unauthorized control.
+### Main Payload Analysis
+The 64-bit ELF payload is derived from the Tiny SHell open-source backdoor. It decodes a static configuration block at runtime using a single-byte XOR key (0xAA). It supports 23 command-line options covering listening or connect-back modes, custom timeouts, and obfuscated stack strings. Evasion mechanisms include process argument spoofing to hide its true command line, disabling core dumps, and elevating its SELinux context.
+
+```text
+iscsistatd -l tcp:0.0.0.0:35895:2e10ed8b541a705934f4c70e18b2a840
+```
 
 ### MITRE ATT&CK Mapping
-| Tactic | Technique ID | Technique Name | Observed Procedure |
+| Tactic | ID | Technique | Observed Procedure |
 | :--- | :--- | :--- | :--- |
-| Privilege Escalation | `T1068` | Exploitation for Privilege Escalation | Exploiting CVE-2026-152070 and CVE-2026-152079 to achieve local privilege escalation via command injection and improper authorization. |
-| Execution | `T1059` | Command and Scripting Interpreter | Leveraging OS command injection flaws within plugin log collection and execution routines to run unauthorized commands. |
-| Persistence | `T1098` | Account Manipulation | Compromising and manipulating API client credentials and backup protection plans. |
+| Execution | `T1059.004` | Command and Scripting Interpreter: Unix Shell | The backdoor executes received shell commands over an authenticated socket connection. |
+| Defense Evasion | `T1036.011` | Masquerading: Overwrite Process Arguments | The malware spoofs its process arguments and name to appear as a legitimate system utility. |
+| Defense Evasion | `T1140` | Deobfuscate/Decode Files or Information | The malware decodes an XOR-encrypted configuration block in memory at runtime. |
+| Command and Control | `T1571` | Non-Standard Port | The backdoor listens for incoming connections on arbitrary non-standard TCP ports. |
 
 ### Indicators of Compromise (IOCs)
-- **CVEs:** CVE-2026-152070, CVE-2026-152079, CVE-2026-87887
-- **SHA-256 Hashes:** None disclosed in public source
-- **SHA-1 / MD5 Hashes:** None disclosed in public source
-- **IP Addresses (Defanged):** None disclosed in public source
-- **Domains & URLs (Defanged):** None disclosed in public source
-- **File Paths / Registry Keys:** None disclosed in public source
+- **MD5:** `120003feb248a00cf323b661786aa587`, `2e10ed8b541a705934f4c70e18b2a840`, `629cf77e0f29841d2e2ef9d093e8ec30`, `6e1e4094c9ac41f589625f590f3f2d1b`, `a23e0bbca9fbbdf7ef89e2601138cfea`, `b6101b08f4014c30b18ae99d7ecff542`, `bbb7236bbf57c2ccfab767fe1107fe15`
+- **IPs:** `172[.]105[.]131[.]142`, `194[.]233[.]171[.]63`, `95[.]179[.]148[.]90`
+- **Paths / Registry:** `/var/run/*.lck`, `/usr/share/`
 
-### KQL Hunting Queries (MDE & Microsoft Sentinel)
-**Hunt 1: Hunt for Anomalous Child Processes Spawned by cPanel or Acronis Backup Services** (`DeviceProcessEvents`) — Identify potential OS command injection or privilege escalation resulting from web plugin or backup process execution.
+### KQL Hunting Queries
+**Hunt 1: Syslog Suspicious Listening Connections** (`Microsoft Sentinel · Syslog`) — Identify potential unexpected listening ports or network activity associated with custom backdoor bindings.
 ```kql
-DeviceProcessEvents | where InitiatingProcessFileName has_any ("cpanel", "whm", "acronis", "backup") | where ProcessCommandLine has_any ("sh", "bash", "python", "perl", "nc", "wget", "curl") | project TimeGenerated, DeviceName, InitiatingProcessFileName, ProcessCommandLine, AccountName
+Syslog
+| where TimeGenerated > ago(7d)
+| where SyslogMessage has_any ("tcp:", "udp:") and SyslogMessage has "listen"
+| project TimeGenerated, Computer, SyslogMessage
 ```
+> **TP/FP Triage Note:** Benign software may bind to custom ports; cross-reference process execution lists to confirm True Positives.
 
-**Hunt 2: Detect Unauthorized File Modifications in cPanel Backup Directories** (`DeviceFileEvents`) — Detect modifications to configuration files, pre/post command scripts, or backup settings associated with the plugin.
+**Hunt 2: Syslog Tmpfs Mount Activity** (`Microsoft Sentinel · Syslog`) — Detect hidden namespace or tmpfs mounting behaviors typical of stealthy malware installation.
 ```kql
-DeviceFileEvents | where FolderPath has "acronis" or FolderPath has "cpanel" | where ActionType in ("FileCreated", "FileModified") | project TimeGenerated, DeviceName, ActionType, FileName, FolderPath, ActorFileName
+Syslog
+| where TimeGenerated > ago(7d)
+| where SyslogMessage has "unshare" or SyslogMessage has "tmpfs"
+| project TimeGenerated, Computer, SyslogMessage
 ```
+> **TP/FP Triage Note:** Legitimate container or administrative scripts may use unshare; review surrounding process context.
 
-**Hunt 3: Vulnerability Assessment Sweep for Vulnerable Acronis cPanel Plugin Versions** (`DeviceTvmSoftwareVulnerabilities`) — Scan endpoints for software inventory showing unpatched Acronis Backup plugin versions for cPanel & WHM.
-```kql
-DeviceTvmSoftwareVulnerabilities | where SoftwareVendor has "Acronis" and SoftwareName has "cPanel" | project DeviceName, SoftwareName, SoftwareVersion, CveId
-```
+### Actionable Mitigations
+- Scan running process memory using YARA rules specifically targeting Rekoobe and Tiny SHell patterns.
+- Inspect persistence locations including crontabs, systemd unit files, and initialization scripts for unauthorized modifications.
+- Monitor file integrity and unexpected mount namespaces or tmpfs creation inside protected directories.
+- Block identified malicious IP addresses and MD5 hashes at the network perimeter and endpoint security controls.
 
-### Detection & Mitigation Takeaways
-- Immediately update the Acronis Backup plugin for cPanel & WHM to version 1.9.3.1039 (HF5) or version 1.9.3.1040 (HF6) as applicable.
-- If running version 1.9.4 of the plugin, downgrade immediately to version 1.9.3 until an official patch for 1.9.4 is released.
-- Review system configurations and check for unexpected modifications to protection plans, including suspicious pre- or post-commands configured within Backup Options.
-- Rotate and replace all API client credentials immediately if any system compromise is suspected.
-- Monitor web server and cPanel child process execution for unauthorized shell invocation or scripting tools.
-
-### References
-- SecurityWeek — https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/
+**Sources:** Kaspersky Securelist — https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/
 
 ---
-## 4. [HIGH] Supply Chain Malware Distribution via Fake Fixes in AI Coding Tool Repositories
-- **Threat Actor / Malware Family:** Unknown Threat Actor leveraging Social Engineering
-- **Affected Platforms:** Windows, GitHub, PowerShell
+## 4. [CRITICAL] NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates
+- **Action:** `EMERGENCY PATCH` | **Actor / Family:** NemesIIS | **Platforms:** Windows Server, Internet Information Services (IIS), .NET Framework
 
-### Executive Summary
-Threat actors are actively poisoning open-source software supply chains by responding to legitimate GitHub issues within popular AI coding tool repositories, such as OpenAI's Codex and Anthropic's Claude Code. These comments present tailored 'fake fixes' designed to trick developers into copying and executing malicious PowerShell commands that install secondary payloads on developer endpoints.
+NemesIIS (CVE-2026-142748) is a critical unauthenticated remote code execution vulnerability impacting Microsoft IIS and ASP.NET applications. Threat actors exploit this flaw by introducing malicious code into the ASP.NET runtime compilation pipeline, performing credential harvesting, and spawning command shells. Rapid7 and CrowdStrike telemetry indicate active threat research and exploitation modules becoming publicly available via Metasploit, presenting an immediate business risk of full server compromise.
 
-### Attack Chain Breakdown (All Stages)
+### Attack Chain
 | Stage | Tactic | Technical Behavior | Commands / Artifacts |
 | :--- | :--- | :--- | :--- |
-| Stage 1: Initial Access | Initial Access | Threat actors monitor public GitHub issues for high-profile AI coding tool repositories (e.g., OpenAI Codex, Anthropic Claude Code) and inject malicious comments containing fraudulent troubleshooting steps or code fixes. | GitHub issue comment replies containing malicious social engineering lures. |
-| Stage 2: Execution | Execution | Developers fall victim to social engineering, copying the provided PowerShell command from the GitHub issue thread and executing it locally in their command line shell. | powershell.exe -ExecutionPolicy Bypass -WindowStyle Hidden -Command [...] |
-| Stage 3: Persistence & Payload Delivery | Defense Evasion / Execution | The executed PowerShell snippet initiates remote connections to download and stage secondary malicious payloads directly onto the developer workstation. | Downloaded scripts and dropped executable payloads in user profile directories. |
+| Initial Access | Initial Access | Adversaries target exposed IIS servers running vulnerable .NET Framework versions to execute unauthenticated RCE via CVE-2026-142748. | HTTP requests targeting ASP.NET web applications |
+| Execution | Execution | The IIS worker process spawns command shells or injects malicious payloads into the ASP.NET runtime compilation pipeline. | w3wp.exe spawning cmd.exe; compilation artifacts (.vb and .compiled files) |
+| Credential Access & Reconnaissance | Credential Access | Adversaries perform reconnaissance using spawned command shells and harvest IIS machine keys or dump ASP.NET AutoGenKeys. | IIS processes searching for machineKey or AutoGenKeys |
 
-### Main Payload & Technical Analysis
-The main payload relies on a PowerShell-based downloader script delivered via social engineering. When the user executes the supplied command from the GitHub issue thread, PowerShell downloads and executes secondary stage artifacts while attempting to bypass execution policy restrictions. The objective is to establish persistence, harvest developer credentials or source code, and compromise downstream development environments.
+### Main Payload Analysis
+The NemesIIS payload targets the ASP.NET runtime compilation pipeline on Windows IIS servers. Attackers inject malicious instructions that write unauthorized script or compiled artifacts (.vb and .compiled files) during on-write compilation stages. Persistence and follow-on access are maintained through web shells or harvested static machine keys, while evasive behavior relies on blending malicious execution inside legitimate IIS worker process threads.
+
+```text
+msf > use auxiliary/scanner/garak/garak_langflow
+msf auxiliary(scanner/garak/garak_langflow) > set RHOSTS 10.5.134.138
+msf auxiliary(scanner/garak/garak_langflow) > set API_KEY [redacted]
+msf auxiliary(scanner/garak/garak_langflow) > set FLOW_ID 776f41d8-1649-4a78-a60e-c52edca467ea
+```
 
 ### MITRE ATT&CK Mapping
-| Tactic | Technique ID | Technique Name | Observed Procedure |
+| Tactic | ID | Technique | Observed Procedure |
 | :--- | :--- | :--- | :--- |
-| Initial Access | `T1195` | Supply Chain Compromise | Injecting malicious fake fixes into public GitHub issue discussions of AI coding tools. |
-| Execution | `T1059.001` | Command and Scripting Interpreter: PowerShell | Tricking users into executing obfuscated or direct PowerShell commands copied from repository issue boards. |
-| Defense Evasion | `T1218` | System Binary Proxy Execution | Using native Windows management tools like PowerShell to fetch and execute remote payloads. |
+| Initial Access | `T1190` | Exploit Public-Facing Application | Adversaries exploit unauthenticated CVE-2026-142748 in Microsoft IIS and ASP.NET. |
+| Execution | `T1059` | Command and Scripting Interpreter | IIS worker processes spawn command shells to execute reconnaissance and follow-on commands. |
+| Credential Access | `T1552` | Unsecured Credentials | IIS processes search for IIS machine keys and dump ASP.NET AutoGenKeys. |
 
 ### Indicators of Compromise (IOCs)
-- **CVEs:** None disclosed in public source
-- **SHA-256 Hashes:** None disclosed in public source
-- **SHA-1 / MD5 Hashes:** None disclosed in public source
-- **IP Addresses (Defanged):** None disclosed in public source
-- **Domains & URLs (Defanged):** None disclosed in public source
-- **File Paths / Registry Keys:** `powershell.exe`
+- **CVEs (KEV & EPSS):** `CVE-2010-0738 [CISA KEV (Due 2022-06-15) | Ransomware | EPSS 73.8% (P99)]`; `CVE-2025-48703 [CISA KEV (Due 2025-11-25) | EPSS 99.7% (P100)]`; `CVE-2025-57231 [EPSS 5.6% (P93)]`; `CVE-2025-8110 [CISA KEV (Due 2026-02-02) | EPSS 78.1% (P100)]`; `CVE-2026-109618 [CISA KEV (Due 2026-10-29) | EPSS 100.0% (P100)]`; `CVE-2026-109619 [CISA KEV (Due 2026-10-29) | EPSS 100.0% (P100)]`; `CVE-2026-123890 [CISA KEV (Due 2026-11-23) | EPSS 13.8% (P97)]`; `CVE-2026-129242 [EPSS 3.5% (P90)]`; `CVE-2026-142748 [CISA KEV (Due 2026-12-12) | Ransomware | EPSS 99.8% (P100)]`; `CVE-2026-22778 [EPSS 18.1% (P97)]`; `CVE-2026-25177 [EPSS 3.1% (P89)]`; `CVE-2026-27626 [EPSS 1.4% (P73)]`; `CVE-2026-54236 [EPSS 2.9% (P88)]`
+- **Domains / URLs:** `hxxp://10[.]5[.]134[.]138:7860/api/v1/run/776f41d8-1649-4a78-a60e-c52edca467ea`
+- **Paths / Registry:** `/home/tmoose/.msf4/loot/20261026153323_default_10.5.134.138_langflow.garak.c_602925.yaml`, `/tmp/msf-garak-live-venv/bin/python`
 
-### KQL Hunting Queries (MDE & Microsoft Sentinel)
-**Hunt 1: Hunt for Suspicious PowerShell Execution from Downloaded Snippets** (`DeviceProcessEvents`) — Detects instances where PowerShell is executed with parameters commonly used to bypass execution policies or hide terminal windows, often associated with copy-paste attacks from the web.
+### KQL Hunting Queries
+**Hunt 1: IIS Worker Process Spawning Command Shells** (`MDE · DeviceProcessEvents`) — Detects IIS worker processes (w3wp.exe) launching command shells (cmd.exe or powershell.exe) indicative of NemesIIS exploitation and post-exploitation reconnaissance.
 ```kql
-DeviceProcessEvents | where Timestamp > ago(7d) | where FileName in~ ("powershell.exe", "pwsh.exe") | where ProcessCommandLine has "ExecutionPolicy" and (ProcessCommandLine has "Bypass" or ProcessCommandLine has "Hidden") | project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe", "powershell.exe")
 ```
+> **TP/FP Triage Note:** False positives can occur if administrative scripts or monitoring tools invoke shells via IIS; verify process arguments and parent-child context to confirm True Positives.
 
-**Hunt 2: Hunt for Anomalous Outbound Connections from PowerShell** (`DeviceNetworkEvents`) — Identifies network connections initiated directly by PowerShell or script interpreters that might indicate payload downloading from remote hosting servers.
+**Hunt 2: Suspicious ASP.NET Compilation File Creation** (`MDE · DeviceFileEvents`) — Identifies the creation of script or compiled files during ASP.NET runtime compilation associated with malicious payload injection.
 ```kql
-DeviceNetworkEvents | where Timestamp > ago(7d) | where InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe") | project Timestamp, DeviceName, InitiatingProcessFileName, RemoteIP, RemoteUrl, RemotePort
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName endswith ".vb" or FileName endswith ".compiled"
 ```
+> **TP/FP Triage Note:** Legitimate application deployments or updates can write compilation artifacts; review file content, creation timestamp, and associated network connections to confirm True Positives.
 
-**Hunt 3: Hunt for Executable File Drops in User Profile Directories** (`DeviceFileEvents`) — Detects new executable files dropped into user profile directories, temporary folders, or hidden paths by script interpreters.
-```kql
-DeviceFileEvents | where Timestamp > ago(7d) | where ActionType == "FileCreated" | where InitiatingProcessFileName in~ ("powershell.exe", "pwsh.exe") | where FolderPath has "AppData" or FolderPath has "Temp" or FolderPath has "Users" | project Timestamp, DeviceName, InitiatingProcessFileName, FileName, FolderPath
-```
+### Actionable Mitigations
+- Install the Microsoft December 8, 2026 .NET Framework security update for CVE-2026-142748 on all IIS servers and restart services.
+- Enable On-Write Suspicious File Content Visibility and Suspicious Process Prevention in endpoint security policies.
+- Audit ASP.NET applications for static machine keys, rotate exposed keys, and regenerate keys to prevent persistent session abuse.
+- Review endpoint and SIEM detections for w3wp.exe spawning command shells and inspect ASP.NET runtime compilation artifacts.
 
-### Detection & Mitigation Takeaways
-- Educate developer teams regarding supply chain threats, specifically avoiding blind copy-pasting of commands from GitHub issues, PRs, or public forums.
-- Enforce constrained language mode or strict PowerShell execution policies via Group Policy / Intune where feasible.
-- Monitor developer endpoints for anomalous outbound network connections originating from shell interpreters.
-- Implement repository monitoring or automated alerts for newly created comments on critical internal or open-source repositories containing script execution commands.
-- Ensure Endpoint Detection and Response (EDR) agents are deployed across all developer workstations with behavioral monitoring enabled.
-
-### References
-- BleepingComputer — https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/
+**Sources:** CrowdStrike — https://www.crowdstrike.com/en-us/blog/crowdstrike-falcon-platform-defends-against-nemesiis/ | Rapid7 — https://www.rapid7.com/blog/post/pt-metasploit-wrapup-nemesiis-php2shell-nvidia-garak-plugin
 
 ---
-## 5. [HIGH] New Rekoobe Linux Backdoor Variant Discovered in the Wild with Advanced Stealth Capabilities
-- **Threat Actor / Malware Family:** Rekoobe
-- **Affected Platforms:** Linux
+## 5. [HIGH] Threat Actors Push Malware via Fake Fixes in AI Coding Assistant GitHub Issues
+- **Action:** `BLOCK IOCs & HUNT` | **Actor / Family:** Unknown / GitHub Issue Supply Chain Campaign | **Platforms:** Windows, GitHub
 
-### Executive Summary
-Security researchers at Kaspersky GERT have uncovered a sophisticated new variant of the Rekoobe Linux backdoor, derived from the open-source Tiny SHell. This variant introduces advanced stealth and defense evasion mechanisms, including XOR-encoded configurations, process argument spoofing to masquerade as legitimate services like iscsistatd, disabling of core dumps, manipulation of SELinux security contexts to run unconfined, and creation of isolated private namespaces using tmpfs. The malware acts as a persistent backdoor, listening on static network ports and requiring cryptographic authentication before executing remote shell commands and facilitating file transfers.
+Threat actors are exploiting GitHub issue tracking systems in prominent AI coding assistant repositories, such as OpenAI Codex and Anthropic Claude Code, by posting tailored fake fixes. These comments trick developers into executing malicious PowerShell commands that deploy unauthorized malware. This supply chain tactic compromises developer workstations and risks broader source code integrity.
 
-### Attack Chain Breakdown (All Stages)
+### Attack Chain
 | Stage | Tactic | Technical Behavior | Commands / Artifacts |
 | :--- | :--- | :--- | :--- |
-| Stage 1: Execution | Execution | The ELF binary is initiated on the target system. Upon execution, it performs a self-re-execution pattern to enable process argument spoofing by setting the environment variable __ and calling execvp(). | iscsistatd |
-| Stage 2: Defense Evasion & Stealth | Defense Evasion | The malware disables core dumps by setting RLIMIT_CORE to zero using setrlimit() and modifies its SELinux security context to unconfined via /proc/self/attr/current to avoid restrictions. | /proc/self/attr/current |
-| Stage 3: Privilege Escalation & Isolation | Privilege Escalation | Running with root privileges, the malware utilizes unshare(CLONE_NEWNS) and changes mount propagation to mount an isolated tmpfs filesystem over a randomly selected directory within /usr/share. | /usr/share/<random> |
-| Stage 4: Persistence & Instance Locking | Persistence | The malware daemonizes itself via fork(), setsid(), and chdir("/"). It binds an abstract UNIX domain socket named after its own process /var/run/%s.lck to ensure only a single instance runs at a time. | /var/run/<name>.lck |
-| Stage 5: Command and Control | Command and Control | The malware enters listening mode on a configured network port (e.g., TCP 35895), awaiting incoming connections which are authenticated and encrypted using AES and SHA-1 keys derived from a shared secret and salt. | 0.0.0.0:35895 |
+| Initial Access | Initial Access | Adversaries monitor public GitHub issue trackers for popular AI coding assistant repositories and reply to bug reports with deceptive comments. | GitHub Issue Comments |
+| Execution | Execution | Victims are social-engineered into copying and executing a malicious PowerShell command directly provided within the GitHub issue response. | powershell.exe |
 
-### Main Payload & Technical Analysis
-The core payload is an ELF 64-bit binary lacking section headers to impede static analysis and reverse engineering. It embeds an XOR-encoded configuration block (using fixed key 0xAA) located between 0x55aa markers. When executed, it decodes this block containing startup arguments and listener specifications, uses process argument spoofing to hide its true operational nature under names like iscsistatd, and utilizes cryptographic validation via AES and SHA-1 to secure C2 communications against unauthorized interaction.
+### Main Payload Analysis
+The attack leverages social engineering within legitimate developer collaboration platforms to achieve direct execution on victim workstations. By presenting the malicious script as an authoritative fix for a known issue, attackers bypass typical perimeter defenses and rely on native administrative tools like PowerShell to execute secondary payloads or establish persistence.
 
 ### MITRE ATT&CK Mapping
-| Tactic | Technique ID | Technique Name | Observed Procedure |
+| Tactic | ID | Technique | Observed Procedure |
 | :--- | :--- | :--- | :--- |
-| Execution | `T1059.004` | Command and Scripting Interpreter: Unix Shell | The backdoor spawns interactive shells allowing operators to execute arbitrary Unix shell commands over the socket connection. |
-| Defense Evasion | `T1036.011` | Masquerading: Overwrite Process Arguments | The malware overwrites its process arguments and environment variables to masquerade as a benign system process such as iscsistatd. |
-| Defense Evasion | `T1027.013` | Obfuscated Files or Information: Encrypted/Encoded File | The malware configuration block is stored XOR-encoded with a 0xAA fixed key. |
-| Defense Evasion | `T1140` | Deobfuscate/Decode Files or Information | The embedded configuration block is dynamically decoded into memory at runtime using an XOR routine. |
-| Defense Evasion | `T1685` | Disable or Modify Tools | The malware disables core dumps via setrlimit and alters SELinux attributes to run in an unconfined domain. |
-| Command and Control | `T1573.001` | Encrypted Channel: Symmetric Cryptography | C2 communication streams are protected using AES encryption and SHA-1 key derivation. |
-| Command and Control | `T1571` | Non-Standard Port | The backdoor listens on non-standard ports such as TCP 35895 for incoming connections. |
-| Exfiltration | `T1041` | Exfiltration Over C2 Channel | The backdoor supports downloading and uploading files over the established C2 communication channel. |
+| Execution | `T1059.001` | Command and Scripting Interpreter: PowerShell | Attackers trick developers into running malicious PowerShell commands provided in GitHub issue comments. |
+| Initial Access | `T1195` | Supply Chain Compromise | Threat actors inject malicious advice and payload delivery mechanisms into repository issue trackers. |
 
 ### Indicators of Compromise (IOCs)
-- **CVEs:** None disclosed in public source
-- **SHA-256 Hashes:** None disclosed in public source
-- **SHA-1 / MD5 Hashes:** `120003feb248a00cf323b661786aa587`, `2e10ed8b541a705934f4c70e18b2a840`, `629cf77e0f29841d2e2ef9d093e8ec30`, `6e1e4094c9ac41f589625f590f3f2d1b`, `a23e0bbca9fbbdf7ef89e2601138cfea`, `b6101b08f4014c30b18ae99d7ecff542`, `bbb7236bbf57c2ccfab767fe1107fe15`
-- **IP Addresses (Defanged):** `172[.]105[.]131[.]142`, `194[.]233[.]171[.]63`, `95[.]179[.]148[.]90`
-- **Domains & URLs (Defanged):** None disclosed in public source
-- **File Paths / Registry Keys:** `/var/run/*.lck`, `/usr/share/*`, `/proc/self/exe`, `/proc/self/attr/current`, `/etc/crontab`, `/etc/rc.local`
+- **Domains / URLs:** `github[.]com`
 
-### KQL Hunting Queries (MDE & Microsoft Sentinel)
-**Hunt 1: Hunt for Suspicious Process Execution with Masqueraded Arguments** (`DeviceProcessEvents`) — Detects Linux ELF binaries that may be spoofing their process arguments or running unusual names like iscsistatd from non-standard directories.
+### KQL Hunting Queries
+**Hunt 1: Hunt for Suspicious PowerShell Execution from Browser or Collaboration Context** (`Microsoft Defender XDR · DeviceProcessEvents`) — Identify instances where PowerShell is executed with suspicious command-line parameters that may have been copied from web browsers or external documentation.
 ```kql
-DeviceProcessEvents | where ActionType == "ProcessCreated" | where ProcessCommandLine has_any ("iscsistatd", "xntova.exe", "rpcbind", "dmisp") or FolderPath !has "/usr/bin" and FolderPath !has "/bin" | project Timestamp, DeviceName, AccountName, FolderPath, ProcessCommandLine
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "powershell.exe" or FileName =~ "pwsh.exe"
+| where ProcessCommandLine has "iex" or ProcessCommandLine has "Invoke-Expression" or ProcessCommandLine has "DownloadString"
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName
 ```
+> **TP/FP Triage Note:** False positives may occur with legitimate administrative scripts. Confirm True Positives by checking the initiating process and verifying if the user recently visited or interacted with external untrusted code sources.
 
-**Hunt 2: Network Sweep for Non-Standard Listening Ports Associated with Backdoors** (`DeviceNetworkEvents`) — Identifies local network listening behavior on high or unusual ports typical of backdoor daemons.
-```kql
-DeviceNetworkEvents | where ActionType == "ListeningConnection" | where LocalPort in (35895) | project Timestamp, DeviceName, LocalIP, LocalPort, InitiatingProcessFileName, InitiatingProcessCommandLine
-```
+### Actionable Mitigations
+- Educate engineering teams on the risks of copying and pasting code snippets or commands directly from public GitHub issue comments.
+- Monitor endpoint telemetry for unauthorized or anomalous PowerShell executions, particularly those invoking web download primitives.
+- Enforce strict least-privilege access controls on developer workstations to minimize the blast radius of unexpected script execution.
 
-**Hunt 3: File Drop and Tmpfs Mount Activity Sweep** (`DeviceFileEvents`) — Hunts for suspicious files dropped in shared or temporary locations or anomalies related to hidden mount activities.
-```kql
-DeviceFileEvents | where FolderPath has "/usr/share/" or FolderPath has "/var/run/" | where ActionType == "FileCreated" | project Timestamp, DeviceName, InitiatingProcessAccountName, FolderPath, FileName
-```
-
-### Detection & Mitigation Takeaways
-- Deploy memory-scanning YARA rules to inspect running Linux processes, as process names and open ports alone are insufficient to catch argument-spoofed variants.
-- Monitor endpoint telemetry for unexpected process argument modifications, environment variable manipulation, and unconfined SELinux context transitions.
-- Inspect cron jobs, systemd service units, and initialization scripts (/etc/rc.local, /etc/init.d/) regularly to detect persistence mechanisms established alongside backdoors.
-- Restrict root privileges and audit kernel namespace creation (unshare) capabilities where feasible to limit tmpfs-based isolation techniques.
-- Implement strict network segmentation and egress filtering to detect anomalous outbound or inbound connections on non-standard listening ports.
-
-### References
-- Kaspersky Securelist — https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/
+**Sources:** BleepingComputer — https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/
 
 ---
-## 6. [CRITICAL] Critical Linux Kernel Vulnerabilities: ksmbd Use-After-Free (CVE-2026-89788) and IPv4 TCP Connection Setup Race Condition (CVE-2026-98432)
-- **Threat Actor / Malware Family:** Project Hyenas / Research Demonstrations (Microsoft, Google Project Zero, Anthropic)
-- **Affected Platforms:** Linux Kernel 4.4 and later (ksmbd component and IPv4 TCP stack), Ubuntu Linux, Debian Linux, Red Hat Enterprise Linux (RHEL)
-
-### Executive Summary
-Recent security disclosures highlight two critical vulnerabilities in the Linux kernel: CVE-2026-89788 in the ksmbd in-kernel SMB server and CVE-2026-98432 in the IPv4 TCP connection setup handler. CVE-2026-89788 is a use-after-free vulnerability caused by missing reference tracking during concurrent session logoff and tree connection creation. CVE-2026-98432 is a race condition affecting IPv4 TCP socket option handling, which can be triggered on standard single-connection setups without requiring Multipath TCP (MPTCP) as previously assumed. Demonstrations by security researchers and AI-driven code scanning frameworks (Project Hyenas/MDASH) confirm the potential for kernel-level memory corruption and arbitrary code execution.
-
-### Attack Chain Breakdown (All Stages)
-| Stage | Tactic | Technical Behavior | Commands / Artifacts |
-| :--- | :--- | :--- | :--- |
-| Initial Access | Initial Access | Attackers or researchers initiate contact with the vulnerable Linux host over network services, specifically targeting the kernel's built-in ksmbd SMB3 server or inbound IPv4 TCP connection endpoints. | Network connection requests targeting SMB ports or TCP services with specialized packet structures or IP fragments. |
-| Execution | Execution | For CVE-2026-98432, fragmented TCP packets without port numbers are manipulated via receive-side scaling (RSS) to land on different CPU cores simultaneously, causing a race condition during IPv4 connection setup where IP options are read after being freed. For CVE-2026-89788, a concurrent logoff command races against a tree connection establishment on a multi-channel SMB session. | Custom researcher scripts / test harnesses using KASAN (Kernel Address Sanitizer) to monitor memory states. |
-| Privilege Escalation / Defense Evasion | Privilege Escalation | Exploitation of kernel-level use-after-free vulnerabilities allows attackers to corrupt kernel memory, potentially leading to arbitrary code execution with root privileges directly within the kernel space, bypassing user-space controls. | Kernel-level execution exploiting race condition timing windows. |
-
-### Main Payload & Technical Analysis
-The underlying technical mechanism for CVE-2026-89788 involves a race condition in ksmbd where a newly inserted tree connection object is visible to session teardown (logoff) before the creator holds an independent reference. When a concurrent logoff frees the memory entry, the worker building the reply executes a use-after-free read on the freed pointer. For CVE-2026-98432, the Linux kernel hands connection request IP options to a new socket without copying them; a badly timed retransmission or packet fragmentation forces multiple processor cores to handle the connection concurrently, leading to a use-after-free when one core frees options while another reads them. Both flaws can corrupt kernel memory and theoretically lead to remote code execution as root.
-
-### MITRE ATT&CK Mapping
-| Tactic | Technique ID | Technique Name | Observed Procedure |
-| :--- | :--- | :--- | :--- |
-| Privilege Escalation | `T1068` | Exploitation for Privilege Escalation | Exploiting kernel use-after-free vulnerabilities (CVE-2026-89788 and CVE-2026-98432) to execute code as root. |
-| Initial Access | `T1190` | Exploit Public-Facing Application | Targeting network services exposed by the Linux kernel (ksmbd and IPv4 TCP stack). |
-
-### Indicators of Compromise (IOCs)
-- **CVEs:** CVE-2026-89788, CVE-2026-98432
-- **SHA-256 Hashes:** None disclosed in public source
-- **SHA-1 / MD5 Hashes:** None disclosed in public source
-- **IP Addresses (Defanged):** None disclosed in public source
-- **Domains & URLs (Defanged):** None disclosed in public source
-- **File Paths / Registry Keys:** None disclosed in public source
-
-### KQL Hunting Queries (MDE & Microsoft Sentinel)
-**Hunt 1: Hunt for Unusual Kernel Crash or KASAN Events in System Logs** (`DeviceLogFiles`) — Identify potential kernel panics, slab corruption warnings, or KASAN memory error traces indicating triggered use-after-free conditions.
+## Appendix: Consolidated Master IOC & CVE Sweep
 ```kql
-DeviceLogFiles | where FileName endswith "dmesg" or FileName == "syslog" | where LogContent has_any ("KASAN", "use-after-free", "slab", "kernel BUG", "general protection fault") | project TimeGenerated, DeviceName, LogContent
-```
+// Master Daily IOC & CVE Exposure Sweep (Microsoft Defender XDR)
+let MaliciousMD5 = dynamic(["120003feb248a00cf323b661786aa587", "2e10ed8b541a705934f4c70e18b2a840", "629cf77e0f29841d2e2ef9d093e8ec30", "6e1e4094c9ac41f589625f590f3f2d1b", "a23e0bbca9fbbdf7ef89e2601138cfea", "b6101b08f4014c30b18ae99d7ecff542", "bbb7236bbf57c2ccfab767fe1107fe15"]);
+union DeviceFileEvents, DeviceProcessEvents, DeviceImageLoadEvents
+| where Timestamp > ago(30d)
+| where MD5 in~ (MaliciousMD5)
+| project Timestamp, DeviceName, ActionType, FileName, FolderPath, SHA256, SHA1, MD5, InitiatingProcessCommandLine;
 
-**Hunt 2: Network Traffic Analysis for Fragmented TCP / IP Options** (`DeviceNetworkEvents`) — Detect anomalous inbound TCP connection patterns or fragmented packets directed at sensitive Linux services.
-```kql
-DeviceNetworkEvents | where ActionType == "InboundConnectionAccepted" | summarize ConnectionCount = count() by RemoteIP, LocalPort, bin(Timestamp, 5m) | where ConnectionCount > 1000
-```
-
-**Hunt 3: Vulnerability Management Assessment for Vulnerable Linux Kernels** (`DeviceTvmSoftwareVulnerabilities`) — Identify Linux endpoints running unpatched kernels susceptible to CVE-2026-89788 and CVE-2026-98432.
-```kql
-DeviceTvmSoftwareVulnerabilities | where SoftwareName has "linux-kernel" or SoftwareName has "kernel" | project DeviceName, SoftwareName, SoftwareVersion, CveId
-```
-
-### Detection & Mitigation Takeaways
-- Upgrade Linux kernel packages immediately to patched versions addressing CVE-2026-89788 and CVE-2026-98432.
-- Reboot endpoints after kernel installation to ensure the running kernel image is updated.
-- Be aware that disabling Multipath TCP (MPTCP) is insufficient to mitigate CVE-2026-98432; a full kernel patch is required.
-- Implement network-level filtering or nftables rules where applicable to drop incoming IPv4 TCP packets carrying unauthorized IP header options if patching is delayed.
-- Monitor system logs (dmesg/syslog) for kernel warnings, KASAN alerts, or slab allocation errors that may indicate exploitation attempts.
-
-### References
-- Microsoft Security Blog — https://www.microsoft.com/en-us/security/blog/2026/12/17/hyenas-found-missing-reference-ksmbd/
-- The Hacker News — https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html
-
----
-## Appendix: Consolidated Master IOC Sweep Query
-- **Total Public SHA-256:** 0 | **IPs:** 6 | **Domains:** 1 | **CVEs:** 15
-
-```kql
-// Master Daily IOC & CVE Exposure Sweep (Microsoft Defender XDR / Sentinel)
 let MaliciousIPs = dynamic(["172.105.131.142", "179.43.185.226", "194.233.171.63", "213.210.58.97", "72.128.36.36", "95.179.148.90"]);
-let MaliciousDomains = dynamic(["itkeyhelp.com"]);
+let MaliciousDomains = dynamic(["10.5.134.138:7860", "github.com", "itkeyhelp.com"]);
 DeviceNetworkEvents
 | where Timestamp > ago(30d)
 | where RemoteIP in (MaliciousIPs) or RemoteUrl has_any (MaliciousDomains)
 | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, RemoteIP, RemoteUrl, RemotePort;
 
-let TrackedCVEs = dynamic(["CVE-2026-146857", "CVE-2026-146859", "CVE-2026-146868", "CVE-2026-146879", "CVE-2026-146888", "CVE-2026-152070", "CVE-2026-152079", "CVE-2026-155111", "CVE-2026-155112", "CVE-2026-155117", "CVE-2026-155120", "CVE-2026-155121", "CVE-2026-87887", "CVE-2026-89788", "CVE-2026-98432"]);
+let TrackedCVEs = dynamic(["CVE-2010-0738", "CVE-2025-48703", "CVE-2025-57231", "CVE-2025-8110", "CVE-2026-109618", "CVE-2026-109619", "CVE-2026-123890", "CVE-2026-129242", "CVE-2026-142748", "CVE-2026-22778", "CVE-2026-25177", "CVE-2026-27626", "CVE-2026-54236", "CVE-2026-89788"]);
 DeviceTvmSoftwareVulnerabilities
 | where CveId in~ (TrackedCVEs)
 | summarize AffectedDevices = dcount(DeviceName), SampleDevices = make_set(DeviceName, 10) by CveId, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel;
