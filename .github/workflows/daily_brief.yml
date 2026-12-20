@@ -2,8 +2,14 @@ name: Daily Threat Intel Briefing
 
 on:
   schedule:
-    - cron: "30 2 * * *"   # Runs daily at 08:00 AM IST (02:30 UTC)
-  workflow_dispatch:        # Lets you run manually anytime
+    - cron: "30 2 * * *"   # Daily at 08:00 AM IST (02:30 UTC)
+  workflow_dispatch:
+    inputs:
+      ignore_history:
+        description: "Ignore seen_stories.json (use to regenerate today's brief)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -15,17 +21,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install PDF rendering libraries (WeasyPrint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libpango-1.0-0 libharfbuzz0b libpangoft2-1.0-0 fonts-dejavu-core fonts-liberation
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Threat Intel Agent
+      - name: Run Threat Intel Agent v3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          IGNORE_HISTORY: ${{ inputs.ignore_history || 'false' }}
         run: python threat_brief_agent.py
 
       - name: Save reports to repository
@@ -33,11 +45,14 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add reports/
-          git diff --staged --quiet || git commit -m "Add daily threat intel briefing"
+          git diff --staged --quiet || git commit -m "Add daily threat intel briefing (v3)"
           git push
 
-      - name: Upload DOCX artifact
+      - name: Upload briefing artifacts (PDF, DOCX, CSV)
         uses: actions/upload-artifact@v4
         with:
-          name: daily-threat-brief-docx
-          path: reports/Threat_Brief_*.docx
+          name: daily-threat-brief-bundle
+          path: |
+            reports/Threat_Brief_*.pdf
+            reports/Threat_Brief_*.docx
+            reports/iocs_*.csv
