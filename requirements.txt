@@ -3,3 +3,7 @@ trafilatura
 google-genai
 pydantic
 python-docx
+requests
+beautifulsoup4
+pillow
+weasyprint
