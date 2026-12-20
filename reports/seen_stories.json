@@ -1,0 +1,77 @@
+{
+  "entries": [
+    {
+      "seen_at": "2026-12-20T19:21:38.171566+00:00",
+      "canonical_title": "The Com Identity-Centric Extortion and Cloud Lateral Movement Operations",
+      "normalized_title": "the com identity centric extortion and cloud lateral movement operations",
+      "url_hashes": [
+        "9b0476340146385d"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-20T19:21:38.171566+00:00",
+      "canonical_title": "Active Exploitation of Mitel MiCollab and MiVB SVI Vulnerabilities Add to CISA KEV",
+      "normalized_title": "active exploitation of mitel micollab and mivb svi vulnerabilities add to cisa kev",
+      "url_hashes": [
+        "385c9023f23c67bb"
+      ],
+      "cves": [
+        "CVE-2026-146857",
+        "CVE-2026-146859",
+        "CVE-2026-146868",
+        "CVE-2026-146879",
+        "CVE-2026-146888",
+        "CVE-2026-155111",
+        "CVE-2026-155112",
+        "CVE-2026-155117",
+        "CVE-2026-155120",
+        "CVE-2026-155121"
+      ]
+    },
+    {
+      "seen_at": "2026-12-20T19:21:38.171566+00:00",
+      "canonical_title": "Exploitation of Acronis cPanel Backup Plugin Local Privilege Escalation Flaws",
+      "normalized_title": "exploitation of acronis cpanel backup plugin local privilege escalation flaws",
+      "url_hashes": [
+        "55f28be5cb2ba653"
+      ],
+      "cves": [
+        "CVE-2026-152070",
+        "CVE-2026-152079",
+        "CVE-2026-87887"
+      ]
+    },
+    {
+      "seen_at": "2026-12-20T19:21:38.171566+00:00",
+      "canonical_title": "Supply Chain Malware Distribution via Fake Fixes in AI Coding Tool Repositories",
+      "normalized_title": "supply chain malware distribution via fake fixes in ai coding tool repositories",
+      "url_hashes": [
+        "69409391dcca332b"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-20T19:21:38.171566+00:00",
+      "canonical_title": "New Rekoobe Linux Backdoor Variant Discovered in the Wild with Advanced Stealth Capabilities",
+      "normalized_title": "new rekoobe linux backdoor variant discovered in the wild with advanced stealth capabilities",
+      "url_hashes": [
+        "51234720e41006d9"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-20T19:21:38.171566+00:00",
+      "canonical_title": "Critical Linux Kernel Vulnerabilities: ksmbd Use-After-Free (CVE-2026-89788) and IPv4 TCP Connection Setup Race Condition (CVE-2026-98432)",
+      "normalized_title": "critical linux kernel vulnerabilities ksmbd use after free cve 2026 89788 and ipv4 tcp connection setup race condition cve 2026 98432",
+      "url_hashes": [
+        "278e30a66b3ef7c6",
+        "237f9ceaedca1265"
+      ],
+      "cves": [
+        "CVE-2026-89788",
+        "CVE-2026-98432"
+      ]
+    }
+  ]
+}
