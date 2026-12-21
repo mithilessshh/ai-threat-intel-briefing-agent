@@ -1,31 +1,31 @@
 IndicatorType,IndicatorValue,ThreatAdvisory,Severity,Date
-CVE,CVE-2026-89788,Project Hyenas Identifies Use-After-Free Vulnerability in Linux ksmbd (CVE-2026-89788),HIGH,2026-12-21
-IpAddress,179.43.185.226,The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement,HIGH,2026-12-21
-IpAddress,213.210.58.97,The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement,HIGH,2026-12-21
-IpAddress,72.128.36.36,The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement,HIGH,2026-12-21
-DomainOrUrl,itkeyhelp.com,The Com Threat Actor Employs Identity-Centric Extortion and Cloud Lateral Movement,HIGH,2026-12-21
-Md5,120003feb248a00cf323b661786aa587,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-Md5,2e10ed8b541a705934f4c70e18b2a840,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-Md5,629cf77e0f29841d2e2ef9d093e8ec30,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-Md5,6e1e4094c9ac41f589625f590f3f2d1b,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-Md5,a23e0bbca9fbbdf7ef89e2601138cfea,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-Md5,b6101b08f4014c30b18ae99d7ecff542,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-Md5,bbb7236bbf57c2ccfab767fe1107fe15,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-IpAddress,172.105.131.142,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-IpAddress,194.233.171.63,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-IpAddress,95.179.148.90,New Rekoobe Linux Backdoor Variant Discovered in the Wild,HIGH,2026-12-21
-DomainOrUrl,http://10.5.134.138:7860/api/v1/run/776f41d8-1649-4a78-a60e-c52edca467ea,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2010-0738,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2025-48703,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2025-57231,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2025-8110,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-109618,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-109619,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-123890,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-129242,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-142748,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-22778,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-25177,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-27626,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-CVE,CVE-2026-54236,NemesIIS Vulnerability Tracked via CrowdStrike and Metasploit Updates,CRITICAL,2026-12-21
-DomainOrUrl,github.com,Threat Actors Push Malware via Fake Fixes in AI Coding Assistant GitHub Issues,HIGH,2026-12-21
+IpAddress,179.43.185.226,Com's Identity-Centric Extortion and Cloud Lateral Movement Operations,HIGH,2026-12-21
+IpAddress,213.210.58.97,Com's Identity-Centric Extortion and Cloud Lateral Movement Operations,HIGH,2026-12-21
+IpAddress,72.128.36.36,Com's Identity-Centric Extortion and Cloud Lateral Movement Operations,HIGH,2026-12-21
+DomainOrUrl,itkeyhelp.com,Com's Identity-Centric Extortion and Cloud Lateral Movement Operations,HIGH,2026-12-21
+Md5,120003feb248a00cf323b661786aa587,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+Md5,2e10ed8b541a705934f4c70e18b2a840,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+Md5,629cf77e0f29841d2e2ef9d093e8ec30,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+Md5,6e1e4094c9ac41f589625f590f3f2d1b,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+Md5,a23e0bbca9fbbdf7ef89e2601138cfea,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+Md5,b6101b08f4014c30b18ae99d7ecff542,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+Md5,bbb7236bbf57c2ccfab767fe1107fe15,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+IpAddress,172.105.131.142,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+IpAddress,194.233.171.63,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+IpAddress,95.179.148.90,New Rekoobe Linux Backdoor Variant Discovered,HIGH,2026-12-21
+DomainOrUrl,http://10.5.134.138:7860/api/v1/run/776f41d8-1649-4a78-a60e-c52edca467ea,CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748),CRITICAL,2026-12-21
+CVE,CVE-2010-0738,CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748),CRITICAL,2026-12-21
+CVE,CVE-2025-57231,CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748),CRITICAL,2026-12-21
+CVE,CVE-2026-123890,CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748),CRITICAL,2026-12-21
+CVE,CVE-2026-142748,CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748),CRITICAL,2026-12-21
+CVE,CVE-2026-25177,CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748),CRITICAL,2026-12-21
+CVE,CVE-2026-146857,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-146859,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-146868,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-146879,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-146888,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-155111,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-155112,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-155117,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-155120,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
+CVE,CVE-2026-155121,Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV,CRITICAL,2026-12-21
