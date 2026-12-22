@@ -1,66 +1,65 @@
 {
   "entries": [
     {
-      "seen_at": "2026-12-21T04:07:19.216310+00:00",
-      "canonical_title": "Com's Identity-Centric Extortion and Cloud Lateral Movement Operations",
-      "normalized_title": "com s identity centric extortion and cloud lateral movement operations",
+      "seen_at": "2026-12-22T04:03:17.935422+00:00",
+      "canonical_title": "ARTEX and CyberStrikeAI Agentic Offensive Frameworks Threat Briefing",
+      "normalized_title": "artex and cyberstrikeai agentic offensive frameworks threat briefing",
       "url_hashes": [
-        "9b0476340146385d"
+        "3219a00f04be9508",
+        "73d0c4448500b862",
+        "11da7a6afb9df310",
+        "efed9f76f4b66c3f",
+        "64d0ad083c16361e"
       ],
       "cves": []
     },
     {
-      "seen_at": "2026-12-21T04:07:19.216310+00:00",
-      "canonical_title": "New Rekoobe Linux Backdoor Variant Discovered",
-      "normalized_title": "new rekoobe linux backdoor variant discovered",
+      "seen_at": "2026-12-22T04:03:17.935422+00:00",
+      "canonical_title": "Apple Patches iPhone MobileBackup Zero-Day Vulnerability Exploited in Targeted Attacks",
+      "normalized_title": "apple patches iphone mobilebackup zero day vulnerability exploited in targeted attacks",
       "url_hashes": [
-        "51234720e41006d9"
-      ],
-      "cves": []
-    },
-    {
-      "seen_at": "2026-12-21T04:07:19.216310+00:00",
-      "canonical_title": "CrowdStrike & Metasploit Coverage for NemesIIS (CVE-2026-142748)",
-      "normalized_title": "crowdstrike metasploit coverage for nemesiis cve 2026 142748",
-      "url_hashes": [
-        "8c07adb226e785bc",
-        "dcffc89b6f20ca6f"
+        "1275d9a358d9f7db"
       ],
       "cves": [
-        "CVE-2010-0738",
-        "CVE-2025-57231",
-        "CVE-2026-123890",
-        "CVE-2026-142748",
-        "CVE-2026-25177"
+        "CVE-2026-114015",
+        "CVE-2026-145443",
+        "CVE-2026-145459"
       ]
     },
     {
-      "seen_at": "2026-12-21T04:07:19.216310+00:00",
-      "canonical_title": "Critical Keycloak Authentication Bypass Vulnerability Exploited",
-      "normalized_title": "critical keycloak authentication bypass vulnerability exploited",
+      "seen_at": "2026-12-22T04:03:17.935422+00:00",
+      "canonical_title": "Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse",
+      "normalized_title": "storm 3429 ai assisted ivanti and cloud itsm credential abuse",
       "url_hashes": [
-        "3caf7667a0108ef4"
+        "03e08597edede43f",
+        "7bc89b3673151243"
+      ],
+      "cves": [
+        "CVE-2026-126124"
+      ]
+    },
+    {
+      "seen_at": "2026-12-22T04:03:17.935422+00:00",
+      "canonical_title": "ClickDimensions App Secrets Abuse and Platform Offline Status",
+      "normalized_title": "clickdimensions app secrets abuse and platform offline status",
+      "url_hashes": [
+        "54b25a0b61cc7207"
       ],
       "cves": []
     },
     {
-      "seen_at": "2026-12-21T04:07:19.216310+00:00",
-      "canonical_title": "Mitel Details Eight Exploited MiCollab and MiVB SVI Vulnerabilities Added to CISA KEV",
-      "normalized_title": "mitel details eight exploited micollab and mivb svi vulnerabilities added to cisa kev",
+      "seen_at": "2026-12-22T04:03:17.935422+00:00",
+      "canonical_title": "Max-Severity Vulnerabilities Patched in Apache Traffic Server",
+      "normalized_title": "max severity vulnerabilities patched in apache traffic server",
       "url_hashes": [
-        "385c9023f23c67bb"
+        "0dc23d2afb0cedf5"
       ],
       "cves": [
-        "CVE-2026-146857",
-        "CVE-2026-146859",
-        "CVE-2026-146868",
-        "CVE-2026-146879",
-        "CVE-2026-146888",
-        "CVE-2026-155111",
-        "CVE-2026-155112",
-        "CVE-2026-155117",
-        "CVE-2026-155120",
-        "CVE-2026-155121"
+        "CVE-2026-150534",
+        "CVE-2026-150536",
+        "CVE-2026-150543",
+        "CVE-2026-150577",
+        "CVE-2026-150582"
       ]
     }
   ]

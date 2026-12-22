@@ -1,0 +1,37 @@
+IndicatorType,IndicatorValue,ThreatAdvisory,Severity,Date
+DomainOrUrl,https://generativelanguage.googleapis.com,ARTEX and CyberStrikeAI Agentic Offensive Frameworks Threat Briefing,CRITICAL,2026-12-22
+CVE,CVE-2026-114015,Apple Patches iPhone MobileBackup Zero-Day Vulnerability Exploited in Targeted Attacks,HIGH,2026-12-22
+CVE,CVE-2026-145443,Apple Patches iPhone MobileBackup Zero-Day Vulnerability Exploited in Targeted Attacks,HIGH,2026-12-22
+CVE,CVE-2026-145459,Apple Patches iPhone MobileBackup Zero-Day Vulnerability Exploited in Targeted Attacks,HIGH,2026-12-22
+IpAddress,101.32.202.214,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,101.32.207.229,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,101.32.72.225,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,101.32.76.2,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,119.28.10.96,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,124.156.107.54,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,129.226.67.248,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,150.109.104.46,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.129.162.44,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.132.115.221,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.132.131.52,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.132.192.10,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.132.193.105,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.132.198.185,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.135.15.21,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.135.19.148,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.135.41.35,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.135.87.132,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.154.207.124,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.159.193.195,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.162.132.81,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.162.133.89,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,43.162.217.241,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+CVE,CVE-2026-126124,Storm-3429 AI-Assisted Ivanti and Cloud ITSM Credential Abuse,CRITICAL,2026-12-22
+IpAddress,149.126.93.0,ClickDimensions App Secrets Abuse and Platform Offline Status,HIGH,2026-12-22
+IpAddress,154.64.155.0,ClickDimensions App Secrets Abuse and Platform Offline Status,HIGH,2026-12-22
+IpAddress,38.179.74.0,ClickDimensions App Secrets Abuse and Platform Offline Status,HIGH,2026-12-22
+CVE,CVE-2026-150534,Max-Severity Vulnerabilities Patched in Apache Traffic Server,CRITICAL,2026-12-22
+CVE,CVE-2026-150536,Max-Severity Vulnerabilities Patched in Apache Traffic Server,CRITICAL,2026-12-22
+CVE,CVE-2026-150543,Max-Severity Vulnerabilities Patched in Apache Traffic Server,CRITICAL,2026-12-22
+CVE,CVE-2026-150577,Max-Severity Vulnerabilities Patched in Apache Traffic Server,CRITICAL,2026-12-22
+CVE,CVE-2026-150582,Max-Severity Vulnerabilities Patched in Apache Traffic Server,CRITICAL,2026-12-22
