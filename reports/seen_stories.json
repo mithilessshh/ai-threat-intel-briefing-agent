@@ -61,6 +61,61 @@
         "CVE-2026-150577",
         "CVE-2026-150582"
       ]
+    },
+    {
+      "seen_at": "2026-12-23T08:59:41.845002+00:00",
+      "canonical_title": "Critical JSON.parse Remote Code Execution and Denial of Service Vulnerability in Node.js (CVE-2026-143945)",
+      "normalized_title": "critical json parse remote code execution and denial of service vulnerability in node js cve 2026 143945",
+      "url_hashes": [
+        "91b1498e93754f49"
+      ],
+      "cves": [
+        "CVE-2026-143945"
+      ]
+    },
+    {
+      "seen_at": "2026-12-23T08:59:41.845002+00:00",
+      "canonical_title": "Multiple Critical Vulnerabilities Discovered in ScanWorkX Software",
+      "normalized_title": "multiple critical vulnerabilities discovered in scanworkx software",
+      "url_hashes": [
+        "e075e7e39ca8781d"
+      ],
+      "cves": [
+        "CVE-2026-113805",
+        "CVE-2026-113806",
+        "CVE-2026-113807"
+      ]
+    },
+    {
+      "seen_at": "2026-12-23T08:59:41.845002+00:00",
+      "canonical_title": "Critical Trellix HX Appliance Flaws Linked to Zero-Day Attacks",
+      "normalized_title": "critical trellix hx appliance flaws linked to zero day attacks",
+      "url_hashes": [
+        "354ea8b7c838607a"
+      ],
+      "cves": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403"
+      ]
+    },
+    {
+      "seen_at": "2026-12-23T08:59:41.845002+00:00",
+      "canonical_title": "New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Bypassing MFA",
+      "normalized_title": "new demon cookies phishing kit enables microsoft 365 account takeover bypassing mfa",
+      "url_hashes": [
+        "4ec7d1bac5d1045a"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-23T08:59:41.845002+00:00",
+      "canonical_title": "W3C Account Password Hashes Compromised via Critical HTML Validator Flaw",
+      "normalized_title": "w3c account password hashes compromised via critical html validator flaw",
+      "url_hashes": [
+        "103d800d193f97bd"
+      ],
+      "cves": []
     }
   ]
 }

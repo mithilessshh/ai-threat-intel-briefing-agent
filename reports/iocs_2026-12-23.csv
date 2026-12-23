@@ -1,0 +1,12 @@
+IndicatorType,IndicatorValue,ThreatAdvisory,Severity,Date
+CVE,CVE-2026-143945,Critical JSON.parse Remote Code Execution and Denial of Service Vulnerability in Node.js (CVE-2026-143945),CRITICAL,2026-12-23
+CVE,CVE-2026-113805,Multiple Critical Vulnerabilities Discovered in ScanWorkX Software,CRITICAL,2026-12-23
+CVE,CVE-2026-113806,Multiple Critical Vulnerabilities Discovered in ScanWorkX Software,CRITICAL,2026-12-23
+CVE,CVE-2026-113807,Multiple Critical Vulnerabilities Discovered in ScanWorkX Software,CRITICAL,2026-12-23
+CVE,CVE-2026-107101,Critical Trellix HX Appliance Flaws Linked to Zero-Day Attacks,CRITICAL,2026-12-23
+CVE,CVE-2026-107105,Critical Trellix HX Appliance Flaws Linked to Zero-Day Attacks,CRITICAL,2026-12-23
+CVE,CVE-2026-13403,Critical Trellix HX Appliance Flaws Linked to Zero-Day Attacks,CRITICAL,2026-12-23
+IpAddress,94.154.32.198,New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Bypassing MFA,HIGH,2026-12-23
+DomainOrUrl,f1maimigp.com,New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Bypassing MFA,HIGH,2026-12-23
+DomainOrUrl,noacss.pk,New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Bypassing MFA,HIGH,2026-12-23
+DomainOrUrl,refund.ac,New Demon Cookies Phishing Kit Enables Microsoft 365 Account Takeover Bypassing MFA,HIGH,2026-12-23
