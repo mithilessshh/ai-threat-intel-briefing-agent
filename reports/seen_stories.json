@@ -116,6 +116,62 @@
         "103d800d193f97bd"
       ],
       "cves": []
+    },
+    {
+      "seen_at": "2026-12-24T09:11:15.241534+00:00",
+      "canonical_title": "CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog",
+      "normalized_title": "cisa adds active zero day exploitations in quantum catdv and movable type to kev catalog",
+      "url_hashes": [
+        "c231f62fa3408ae2",
+        "345cdcb168dd43d0"
+      ],
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-139968",
+        "CVE-2026-144980",
+        "CVE-2026-150519",
+        "CVE-2026-154040",
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ]
+    },
+    {
+      "seen_at": "2026-12-24T09:11:15.241534+00:00",
+      "canonical_title": "Microsoft Warns of Unpatched SMB Signing Flaw Enabling Session Tampering",
+      "normalized_title": "microsoft warns of unpatched smb signing flaw enabling session tampering",
+      "url_hashes": [
+        "1d81e82624abee63"
+      ],
+      "cves": [
+        "CVE-2026-126983"
+      ]
+    },
+    {
+      "seen_at": "2026-12-24T09:11:15.241534+00:00",
+      "canonical_title": "WA Sync Malware Targets SMBs in APAC to Steal WhatsApp Web Sessions and Browser Cookies",
+      "normalized_title": "wa sync malware targets smbs in apac to steal whatsapp web sessions and browser cookies",
+      "url_hashes": [
+        "b3c8df720cee7c15"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-24T09:11:15.241534+00:00",
+      "canonical_title": "Supply Chain Script Compromises Expose DigiCert and Barnes & Noble Checkout Data",
+      "normalized_title": "supply chain script compromises expose digicert and barnes noble checkout data",
+      "url_hashes": [
+        "789d5377403fddd6"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-24T09:11:15.241534+00:00",
+      "canonical_title": "City of Omaha Confirms Ransomware Attack and Multi-State Cyber Incidents",
+      "normalized_title": "city of omaha confirms ransomware attack and multi state cyber incidents",
+      "url_hashes": [
+        "2acac6b73ab1058d"
+      ],
+      "cves": []
     }
   ]
 }

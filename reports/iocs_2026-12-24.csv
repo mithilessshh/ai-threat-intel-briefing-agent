@@ -1,0 +1,9 @@
+IndicatorType,IndicatorValue,ThreatAdvisory,Severity,Date
+CVE,CVE-2026-125615,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-139968,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-144980,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-150519,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-154040,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-156441,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-156442,CISA Adds Active Zero-Day Exploitations in Quantum CatDV and Movable Type to KEV Catalog,CRITICAL,2026-12-24
+CVE,CVE-2026-126983,Microsoft Warns of Unpatched SMB Signing Flaw Enabling Session Tampering,HIGH,2026-12-24
