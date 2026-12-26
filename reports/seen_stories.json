@@ -172,6 +172,62 @@
         "2acac6b73ab1058d"
       ],
       "cves": []
+    },
+    {
+      "seen_at": "2026-12-26T08:55:25.093413+00:00",
+      "canonical_title": "Behind the Prompts: Analysis of Agentic Attacker Conversations and AOF Deployments",
+      "normalized_title": "behind the prompts analysis of agentic attacker conversations and aof deployments",
+      "url_hashes": [
+        "2ad78352372629f6"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-26T08:55:25.093413+00:00",
+      "canonical_title": "Verus-Ethereum Cross-Chain Incident and Signature Verification Weakness",
+      "normalized_title": "verus ethereum cross chain incident and signature verification weakness",
+      "url_hashes": [
+        "f057bbc2f47a6c1b"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-26T08:55:25.093413+00:00",
+      "canonical_title": "Google Discovers Year-Old Anacron Backdoor Affecting Linux Distributions",
+      "normalized_title": "google discovers year old anacron backdoor affecting linux distributions",
+      "url_hashes": [
+        "e20a35b45bf7aaf4"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-26T08:55:25.093413+00:00",
+      "canonical_title": "WebRTC Skimmer Compromises Supr\u00e9 Customer Credit Card Data",
+      "normalized_title": "webrtc skimmer compromises supr customer credit card data",
+      "url_hashes": [
+        "ae7e46dbea821d3f"
+      ],
+      "cves": []
+    },
+    {
+      "seen_at": "2026-12-26T08:55:25.093413+00:00",
+      "canonical_title": "Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure",
+      "normalized_title": "large scale wordpress scanning campaign abuses university firewall infrastructure",
+      "url_hashes": [
+        "b06e0d0936265cd6"
+      ],
+      "cves": [
+        "CVE-2026-0740",
+        "CVE-2026-106125",
+        "CVE-2026-13001",
+        "CVE-2026-15748",
+        "CVE-2026-18351",
+        "CVE-2026-32475",
+        "CVE-2026-5718",
+        "CVE-2026-75604",
+        "CVE-2026-81780",
+        "CVE-2026-87902"
+      ]
     }
   ]
 }

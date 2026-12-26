@@ -1,0 +1,19 @@
+IndicatorType,IndicatorValue,ThreatAdvisory,Severity,Date
+Sha256,5b5043febfd7f7c089e976d11d0f87a904881266bb96dd118b3d69b0e02aab52,Verus-Ethereum Cross-Chain Incident and Signature Verification Weakness,HIGH,2026-12-26
+Sha256,e26e270d33543520abf4948980edbe62adf85564e512f43cc6da0808ca4e09a6,Verus-Ethereum Cross-Chain Incident and Signature Verification Weakness,HIGH,2026-12-26
+DomainOrUrl,battlefoam.com,WebRTC Skimmer Compromises Supré Customer Credit Card Data,HIGH,2026-12-26
+DomainOrUrl,com.au,WebRTC Skimmer Compromises Supré Customer Credit Card Data,HIGH,2026-12-26
+DomainOrUrl,thelane.com,WebRTC Skimmer Compromises Supré Customer Credit Card Data,HIGH,2026-12-26
+DomainOrUrl,westkiss.com,WebRTC Skimmer Compromises Supré Customer Credit Card Data,HIGH,2026-12-26
+IpAddress,103.69.197.43,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+IpAddress,103.69.197.44,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-0740,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-106125,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-13001,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-15748,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-18351,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-32475,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-5718,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-75604,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-81780,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
+CVE,CVE-2026-87902,Large-Scale WordPress Scanning Campaign Abuses University Firewall Infrastructure,HIGH,2026-12-26
